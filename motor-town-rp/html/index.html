@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor Town RP - MDT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app" class="theme-dark">
+        <!-- MDT Container -->
+        <div id="mdt-container" class="hidden">
+            <!-- Header -->
+            <header class="mdt-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>Motor Town MDT</h1>
+                </div>
+                <div class="user-info">
+                    <span id="user-name"><i class="fas fa-user"></i> Carregando...</span>
+                    <span id="user-job"><i class="fas fa-briefcase"></i> --</span>
+                    <span id="radio-status"><i class="fas fa-radio"></i> --</span>
+                </div>
+                <button id="close-btn" class="btn-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+
+            <!-- Main Content -->
+            <main class="mdt-main">
+                <!-- Sidebar Navigation -->
+                <nav class="sidebar">
+                    <ul>
+                        <li class="active" data-tab="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </li>
+                        <li data-tab="incidents">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Ocorrências</span>
+                        </li>
+                        <li data-tab="vehicles">
+                            <i class="fas fa-car"></i>
+                            <span>Veículos</span>
+                        </li>
+                        <li data-tab="reports">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Relatórios</span>
+                        </li>
+                        <li data-tab="contracts">
+                            <i class="fas fa-file-contract"></i>
+                            <span>Contratos</span>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Content Area -->
+                <div class="content-area">
+                    <!-- Dashboard Tab -->
+                    <div id="tab-dashboard" class="tab-content active">
+                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <h3>Ocorrências Ativas</h3>
+                                <p id="active-incidents">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-users"></i>
+                                <h3>Jogadores Online</h3>
+                                <p id="online-players">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-level-up-alt"></i>
+                                <h3>Nível Atual</h3>
+                                <p id="current-level">1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Incidents Tab -->
+                    <div id="tab-incidents" class="tab-content">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Ocorrências</h2>
+                        <div class="incidents-list" id="incidents-list">
+                            <!-- Incidentes serão inseridos via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Vehicles Tab -->
+                    <div id="tab-vehicles" class="tab-content">
+                        <h2><i class="fas fa-car"></i> Consulta de Veículos</h2>
+                        <div class="search-box">
+                            <input type="text" id="plate-search" placeholder="Digite a placa...">
+                            <button id="search-plate-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div id="vehicle-result"></div>
+                    </div>
+
+                    <!-- Reports Tab -->
+                    <div id="tab-reports" class="tab-content">
+                        <h2><i class="fas fa-file-alt"></i> Relatórios</h2>
+                        <button class="btn-primary" id="new-report-btn">
+                            <i class="fas fa-plus"></i> Novo Relatório
+                        </button>
+                    </div>
+
+                    <!-- Contracts Tab -->
+                    <div id="tab-contracts" class="tab-content">
+                        <h2><i class="fas fa-file-contract"></i> Contratos</h2>
+                        <div id="contracts-list"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Radio Display -->
+        <div id="radio-display" class="hidden">
+            <div class="radio-screen">
+                <span id="radio-channel">--</span>
+                <i class="fas fa-broadcast-tower"></i>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
